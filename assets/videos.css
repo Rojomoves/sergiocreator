@@ -241,3 +241,11 @@
   .ba-changes { grid-template-columns: 1fr 1fr; gap: 0 18px; }
   .ba-changes li { flex-direction: column; gap: 8px; }
 }
+/* Captación: prueba social, sección IA y doble llamada a la acción. */
+.edit-service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.format-strip small { color: var(--lime); font-size: 10px; margin-left: 4px; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width:700px) { .edit-service-grid { grid-template-columns: 1fr; } .contact-actions .button { flex: 1 1 100%; justify-content: space-between; } }
+/* Vídeos de YouTube en carrusel: 2 visibles en escritorio, 1 en móvil. */
+.long-video-grid.reel-carousel { grid-auto-columns: calc((100% - 24px) / 2); }
+@media (max-width:700px) { .long-video-grid.reel-carousel { grid-auto-columns: 86%; gap: 16px; } }

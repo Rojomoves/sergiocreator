@@ -140,3 +140,8 @@ p { text-wrap: pretty; }
   .premium-resource .resource-nav-links .back-link { font-size: 11px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation: none !important; transition: none !important; } }
+/* Dos caminos de entrada lado a lado. */
+.studio-paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.studio-paths .studio-entry-card { grid-template-columns: 1fr; gap: 18px; align-content: start; }
+.studio-paths .studio-entry-card>.button { justify-self: start; }
+@media (max-width:800px) { .studio-paths { grid-template-columns: 1fr; } }
