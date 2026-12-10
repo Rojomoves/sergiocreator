@@ -189,6 +189,12 @@
     window.addEventListener('resize', update);
     update();
   });
+  // Foto de Sergio: al pulsar se abre ampliada; se cierra con la X, tocando fuera o con Esc.
+  const zoom = document.querySelector('#photo-zoom');
+  if (zoom && zoom.showModal) {
+    document.querySelectorAll('[data-photo-zoom]').forEach(b => b.addEventListener('click', () => zoom.showModal()));
+    zoom.addEventListener('click', e => { if (e.target !== zoom.querySelector('img')) zoom.close(); });
+  }
   const year = document.querySelector('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();

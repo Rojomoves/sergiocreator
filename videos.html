@@ -26,8 +26,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/portfolio.css?v=20261015">
   <link rel="stylesheet" href="assets/premium.css?v=20261002">
-  <link rel="stylesheet" href="assets/videos.css?v=20261210g">
-  <script src="assets/videos.js?v=20261024" defer></script>
+  <link rel="stylesheet" href="assets/videos.css?v=20261210h">
+  <script src="assets/videos.js?v=20261210" defer></script>
 </head>
 <body class="video-portfolio">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -50,7 +50,7 @@
   <main id="contenido">
     <section class="edit-hero container" aria-labelledby="edit-title">
       <div class="edit-hero-copy">
-        <div class="hero-id"><img src="assets/sergio-avatar.jpg" width="160" height="160" alt=""><span>Sergio<small>Editor y productor de contenido</small></span></div>
+        <button class="hero-id" type="button" data-photo-zoom aria-label="Ampliar foto de Sergio"><img src="assets/Yo.jpg" width="768" height="1376" alt=""><span>Sergio<small>Editor y productor de contenido</small></span></button>
         
         <h1 id="edit-title">Tu contenido.<br>En su <span>mejor versión.</span></h1>
         <p class="edit-lead">Edición de vídeo para creadores y negocios que quieren más alcance y más clientes.</p>
@@ -64,8 +64,9 @@
           <span><svg class="tool-icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#f4f6f3"/><path d="M10 11h20v5L10 27v3h20v-6L10 14v-3m0 7v8m20-14v-3" fill="none" stroke="#151817" stroke-width="2.8" stroke-linejoin="round"/></svg><span>CapCut<small>Contenido social</small></span></span>
         </div>
       </div>
-      <figure class="hero-portrait"><img src="assets/Yo.jpg" width="768" height="1376" alt="Sergio, editor y productor de contenido" fetchpriority="high"><figcaption><span>Sergio</span><small>Editor y productor de contenido</small></figcaption></figure>
+      <figure class="hero-portrait"><button class="hero-portrait-zoom" type="button" data-photo-zoom aria-label="Ampliar foto de Sergio"><img src="assets/Yo.jpg" width="768" height="1376" alt="Sergio, editor y productor de contenido" fetchpriority="high"></button><figcaption><span>Sergio</span><small>Editor y productor de contenido</small></figcaption></figure>
     </section>
+    <dialog class="photo-zoom" id="photo-zoom" aria-label="Foto de Sergio"><img src="assets/Yo.jpg" width="768" height="1376" alt="Sergio, editor y productor de contenido"><button type="button" class="photo-zoom-close" aria-label="Cerrar">✕</button></dialog>
 
     <div class="format-strip container" aria-label="Creadores y marcas con los que he trabajado"><span>HAN CONFIADO EN MI EDICIÓN</span><span>Guillem Ojeda <small>+12M</small></span><span>BlueGravity <small>+200K</small></span><span>Nandez <small>+140K</small></span><span>Alpha X</span><span>Hostinger</span><span>Astrum Studios</span><span>Club Boxeo Vinarós</span></div>
 
