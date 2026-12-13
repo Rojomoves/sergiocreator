@@ -100,7 +100,11 @@ body,.band{background-image:linear-gradient(#ffffff07 1px,transparent 1px),linea
 /* Teléfono con vídeo real */
 .phone-wrap{position:relative;justify-self:center}
 .phone{width:min(48vw,270px);aspect-ratio:9/19;border-radius:38px;padding:9px;background:linear-gradient(145deg,#3a3560,#121024);box-shadow:0 40px 90px -30px #7c3aedcc,inset 0 0 0 1px #ffffff1a}
-.phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;background:#000}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;background:#000;cursor:pointer}
+.phone{position:relative}
+.vid-toggle{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#0b0a16b3;backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer}
+.vid-toggle:hover{background:#7c3aedcc}
+.vid-toggle svg{width:18px;height:18px;fill:currentColor}
 .float{position:absolute;font-size:.78rem;font-weight:700;padding:.5rem .8rem;border-radius:12px;background:#151329ee;border:1px solid var(--line);backdrop-filter:blur(8px);white-space:nowrap;box-shadow:0 10px 30px -10px #000}
 .float small{display:block;font-weight:500;color:var(--muted);font-size:.7rem}
 .f1{top:12%;left:-34%}
@@ -317,6 +321,7 @@ footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--muted);bord
         <video class="autoplay" muted loop playsinline preload="metadata" poster="video2-poster.jpg" aria-label="Ejemplo de vídeo hecho con el método">
           <source src="video2.mp4" type="video/mp4">
         </video>
+        <button class="vid-toggle" type="button" aria-label="Reproducir vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
       </div>
       <div class="float f1" aria-hidden="true"><small>Tú le dices</small><b>"Anima los subtítulos"</b></div>
       <div class="float f2" aria-hidden="true"><small>Claude</small><b>✓ Hecho en CapCut</b></div>
@@ -708,8 +713,19 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Vídeo del hero: se reproduce solo, salvo con "reducir movimiento"
 const heroVid = document.querySelector('.autoplay');
+const vidBtn = document.querySelector('.vid-toggle');
+const ICON_PLAY = '<path d="M8 5v14l11-7z"/>', ICON_PAUSE = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+function syncVidBtn() {
+  const playing = !heroVid.paused;
+  vidBtn.querySelector('svg').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+  vidBtn.setAttribute('aria-label', playing ? 'Pausar vídeo' : 'Reproducir vídeo');
+}
+function toggleVid() { heroVid.paused ? heroVid.play().catch(() => {}) : heroVid.pause(); }
+heroVid.addEventListener('play', syncVidBtn);
+heroVid.addEventListener('pause', syncVidBtn);
+vidBtn.addEventListener('click', toggleVid);
+heroVid.addEventListener('click', toggleVid);
 if (!reduce) heroVid.play().catch(() => {});
-else heroVid.controls = true;
 
 // Pestañas de la mini-lección (accesibles con teclado)
 const tabs = [...document.querySelectorAll('.tab')];
