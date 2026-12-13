@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<base href="/aprende/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea vídeos con IA como si fueras el director · Sergio</title>
+<meta name="description" content="Aprende a crear vídeos con IA usando Claude, CapCut y Blender. Tú diriges, la IA ejecuta.">
+<link rel="canonical" href="https://sergiocreator.com/aprende/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Vista previa al compartir -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Crea vídeos con IA como si fueras el director">
+<meta property="og:description" content="Aprende a crear vídeos con IA usando Claude, CapCut y Blender. Tú diriges, la IA ejecuta.">
+<meta property="og:url" content="https://sergiocreator.com/aprende/">
+<meta property="og:image" content="https://sergiocreator.com/aprende/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0914">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0914; --bg2:#100e1f; --card:#16142b; --line:#2a2747;
+  --text:#eeedf7; --muted:#a9a7c4; --accent:#a78bfa; --ok:#34d399; --warn:#fbbf24;
+  --grad:linear-gradient(135deg,#7c3aed,#4f46e5);
+  --r:18px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+section{padding:72px 0}
+.alt{background:var(--bg2)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,7vw,4rem);font-weight:900}
+h2{font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800;margin-bottom:.6em}
+h3{font-size:1.2rem;font-weight:700}
+p{color:var(--muted)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.center{text-align:center}
+.lead{font-size:1.15rem;max-width:640px}
+.center .lead{margin-inline:auto}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.6rem;border-radius:14px;font-weight:700;font-size:1.05rem;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px #7c3aed}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px #7c3aed}
+.btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+.btn-ghost:hover{background:var(--card)}
+.btn-block{width:100%}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.micro{font-size:.82rem;color:var(--muted);margin-top:.7rem}
+.micro b{color:var(--ok);font-weight:600}
+
+/* Hero */
+.hero{padding:56px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -20% auto;height:640px;background:radial-gradient(closest-side,#7c3aed55,transparent),radial-gradient(closest-side at 70% 40%,#4f46e544,transparent);pointer-events:none;z-index:-1}
+.hero .lead{margin:1.2rem auto 2rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.demo{margin-top:48px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #7c3aed88}
+
+/* Placeholders de vídeo/foto: el degradado se ve hasta que pongas tu archivo */
+.media{position:relative;background:linear-gradient(135deg,#1d1940,#141230);aspect-ratio:16/9}
+.media video{width:100%;height:100%;object-fit:cover;background:transparent;position:relative;z-index:1}
+.media::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.9rem;font-weight:600}
+.media.v{aspect-ratio:9/16}
+
+/* Rejillas y tarjetas */
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem}
+.portfolio .media{border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+
+.pain li{list-style:none;display:flex;gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--line);color:var(--text)}
+.pain li::before{content:"✕";color:#f87171;font-weight:800}
+.pain{max-width:720px;margin:1.5rem auto 0}
+
+.step-n{width:44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:800;margin-bottom:1rem}
+.step p{margin-top:.4rem}
+
+.tips{counter-reset:t}
+.tip{display:flex;gap:1rem;align-items:flex-start}
+.tip::before{counter-increment:t;content:counter(t);flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-weight:800;color:var(--accent)}
+
+.modules{max-width:760px;margin:1.5rem auto 0;display:grid;gap:.8rem}
+.module{display:flex;gap:1rem;align-items:flex-start}
+.module span{flex:none;font-weight:800;color:var(--accent);min-width:2.2rem}
+.module p{font-size:.95rem}
+
+/* Precios */
+.pricing{display:grid;gap:1.4rem;align-items:center;margin-top:2.5rem}
+.price-card{display:flex;flex-direction:column;height:100%}
+.price-card h3{font-size:1.3rem}
+.price{font-size:2.8rem;font-weight:900;color:var(--text);margin:.8rem 0 .2rem;line-height:1}
+.price small{font-size:1rem;font-weight:600;color:var(--muted)}
+.feat{list-style:none;margin:1.2rem 0 1.5rem;flex:1}
+.feat li{display:flex;gap:.6rem;padding:.35rem 0;color:var(--text);font-size:.95rem}
+.feat li::before{content:"✓";color:var(--ok);font-weight:800}
+.note{font-size:.82rem;color:var(--muted);margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line)}
+.featured{position:relative;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;box-shadow:0 30px 80px -30px #7c3aedaa;order:-1}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.35rem .9rem;border-radius:999px;white-space:nowrap}
+.promise{background:#7c3aed22;border:1px solid #7c3aed55;color:var(--text);border-radius:12px;padding:.7rem .9rem;font-weight:600;font-size:.95rem;margin-top:1rem}
+.anchor{margin-top:1rem;font-size:.9rem}
+.anchor div{display:flex;justify-content:space-between;color:var(--muted);padding:.15rem 0}
+.anchor .total{border-top:1px solid var(--line);margin-top:.3rem;padding-top:.4rem;color:var(--text)}
+.anchor s{color:var(--muted)}
+.later{color:var(--warn);font-size:.9rem;font-weight:600}
+.slots{margin:1rem 0 0;font-size:.9rem;color:var(--text)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:.4rem}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .6s}
+
+.fit{grid-template-columns:1fr}
+.fit ul{list-style:none;margin-top:1rem}
+.fit li{padding:.5rem 0;display:flex;gap:.6rem;color:var(--text)}
+.yes li::before{content:"✓";color:var(--ok);font-weight:800}
+.no li::before{content:"✕";color:#f87171;font-weight:800}
+
+.about{display:grid;gap:2rem;align-items:center}
+.photo{width:220px;aspect-ratio:1;border-radius:50%;margin-inline:auto;overflow:hidden;border:3px solid #7c3aed;background:linear-gradient(135deg,#1d1940,#141230);display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+.photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo{display:inline-flex;align-items:center;gap:.7rem;margin:0 auto 1.4rem;padding:.35rem 1rem .35rem .35rem;border:1px solid var(--line);border-radius:999px;background:#ffffff08}
+.hero-photo img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #7c3aed}
+.hero-photo figcaption{font-size:.88rem;font-weight:600;color:var(--text)}
+.hero .eyebrow{display:block}
+
+/* Botón flotante WhatsApp (en móvil va por encima de la barra fija) */
+.wa{position:fixed;right:16px;bottom:96px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -8px #25d366aa;transition:transform .2s}
+.wa:hover{transform:scale(1.07)}
+.wa:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.about p+p{margin-top:1rem}
+
+.guarantee{display:flex;gap:1rem;align-items:flex-start}
+.shield{flex:none;width:52px;height:52px;border-radius:14px;background:#34d39922;border:1px solid #34d39966;display:grid;place-items:center;font-size:1.5rem}
+
+/* FAQ */
+.faq{max-width:760px;margin:1.5rem auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:1.2rem 2rem 1.2rem 0;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:1rem;font-size:1.5rem;color:var(--accent);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:1.2rem}
+
+.final{text-align:center;background:radial-gradient(closest-side at 50% 0,#7c3aed33,transparent 70%),var(--bg2)}
+footer{padding:32px 0;text-align:center;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+
+/* Barra fija móvil */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:#0a0914ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;gap:.8rem;align-items:center;transform:translateY(110%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky .info{flex:1;font-size:.82rem;line-height:1.3;color:var(--muted)}
+.sticky .info b{display:block;color:var(--text);font-size:1rem}
+.sticky .btn{padding:.8rem 1.1rem;font-size:.95rem}
+
+/* Animación al hacer scroll (solo con JS y sin reduced-motion) */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .btn,.bar i,.sticky{transition:none}
+}
+
+@media (min-width:720px){
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .fit{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:260px 1fr}
+}
+@media (min-width:960px){
+  section{padding:104px 0}
+  .pricing{grid-template-columns:1fr 1.15fr 1fr}
+  .featured{order:0;transform:scale(1.04);padding:2.2rem 1.8rem}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  body{padding-bottom:0}
+  .wa{bottom:24px;right:24px}
+  .sticky{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="wrap center">
+    <figure class="hero-photo">
+      <img src="sergio-circulo.jpg" alt="Sergio, creador de vídeos con IA" width="96" height="96" fetchpriority="high">
+      <figcaption>Sergio · Creador de vídeos con IA</figcaption>
+    </figure>
+    <span class="eyebrow">Claude + CapCut + Blender</span>
+    <h1>Crea vídeos con IA<br><span class="grad-text">como si fueras el director</span></h1>
+    <p class="lead">Te enseño a configurar Claude para que trabaje con CapCut, Blender y skills. Tú decides qué quieres contar; la IA hace el trabajo pesado.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" data-link="pack" href="#">Quiero el Pack Director →</a>
+      <a class="btn btn-ghost" href="#precios">Ver opciones</a>
+    </div>
+    <p class="micro"><b>✓</b> No necesitas saber editar para conseguir resultados · <b>✓</b> Si la primera sesión no te sirve, te devuelvo el dinero</p>
+
+
+    <!-- VÍDEO DEMO (quitado de momento). Para recuperarlo, descomenta esto y pon demo.mp4 + demo-poster.jpg:
+    <div class="demo reveal">
+      <div class="media" data-label="▶ Vídeo demo">
+        <video controls playsinline preload="none" poster="demo-poster.jpg">
+          <source src="demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    -->
+  </div>
+</header>
+
+<!-- 2. PORTFOLIO -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Portfolio</span>
+      <h2>Esto lo he hecho con el método que te enseño</h2>
+    </div>
+    <div class="grid g3 portfolio" style="margin-top:2rem">
+      <div class="media v reveal" data-label="▶ Vídeo 1">
+        <!-- Vídeo 1: reel-tres-errores (comprimido para web) -->
+        <video controls playsinline preload="none" poster="video1-poster.jpg"><source src="video1.mp4" type="video/mp4"></video>
+      </div>
+      <div class="media v reveal" data-label="▶ Vídeo 2">
+        <!-- Vídeo 2: reel-animar-2 (comprimido para web) -->
+        <video controls playsinline preload="none" poster="video2-poster.jpg"><source src="video2.mp4" type="video/mp4"></video>
+      </div>
+      <div class="media v reveal" data-label="▶ Vídeo 3">
+        <!-- Vídeo 3: reel-nano-banana-3 (comprimido para web) -->
+        <video controls playsinline preload="none" poster="video3-poster.jpg"><source src="video3.mp4" type="video/mp4"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PROBLEMA -->
+<section>
+  <div class="wrap center reveal">
+    <span class="eyebrow">¿Te suena?</span>
+    <h2>Ves vídeos hechos con IA y piensas:<br>"yo quiero hacer eso"</h2>
+    <p class="lead">Pero cuando te pones, pasa esto:</p>
+    <ul class="pain" style="text-align:left">
+      <li>Ves tutoriales sueltos en YouTube y ninguno encaja con el anterior.</li>
+      <li>No sabes por dónde empezar: ¿qué herramienta, qué orden, qué configuración?</li>
+      <li>Tienes CapCut, quizá Blender, quizá Claude… pero todo a medias y sin conectar.</li>
+      <li>Pasas horas probando prompts y el resultado no se parece a lo que tenías en la cabeza.</li>
+    </ul>
+    <p class="lead" style="margin-top:1.5rem;color:var(--text)">No te falta talento. Te falta un <strong>método</strong> que una todas las piezas.</p>
+    <p class="promise" style="max-width:640px;margin:1.2rem auto 0">✓ Y no, no necesitas conocimientos de edición: tú das las órdenes y Claude se encarga de la parte técnica.</p>
+  </div>
+</section>
+
+<!-- 4. SOLUCIÓN / MÉTODO -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">El método</span>
+      <h2>Tú diriges. La IA ejecuta.</h2>
+      <p class="lead">Un flujo en 4 pasos para pasar de "tengo una idea" a "tengo el vídeo".</p>
+    </div>
+    <div class="grid steps" style="margin-top:2.5rem">
+      <div class="card step reveal"><div class="step-n">1</div><h3>Configura Claude</h3><p>Dejas Claude (Claude Code) preparado para trabajar como tu equipo de producción.</p></div>
+      <div class="card step reveal"><div class="step-n">2</div><h3>Instala las skills</h3><p>Le das a Claude instrucciones reutilizables para que sepa editar como tú quieres.</p></div>
+      <div class="card step reveal"><div class="step-n">3</div><h3>CapCut y Blender</h3><p>Conectas Claude con CapCut para el montaje y con Blender para el 3D y la animación.</p></div>
+      <div class="card step reveal"><div class="step-n">4</div><h3>Tu flujo propio</h3><p>Montas tu sistema: das la orden como director y revisas el resultado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI-LECCIÓN GRATIS (reciprocidad) -->
+<section>
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Mini-lección gratis</span>
+      <h2>3 consejos para empezar hoy con Claude y CapCut</h2>
+      <p class="lead">Aunque no compres nada, llévate esto.</p>
+    </div>
+    <div class="grid g3 tips" style="margin-top:2rem">
+      <!-- EDITAR: ajusta los consejos a tu forma de trabajar -->
+      <div class="card tip reveal"><div><h3>Escribe el guion antes de abrir nada</h3><p>Pide a Claude un guion plano a plano (qué se ve, qué se oye, cuánto dura). Con eso, la edición deja de ser improvisar.</p></div></div>
+      <div class="card tip reveal"><div><h3>Habla como un director, no como un técnico</h3><p>"Corta los silencios y haz un zoom lento cuando digo el dato" funciona mejor que buscar el botón exacto. Describe el efecto que quieres.</p></div></div>
+      <div class="card tip reveal"><div><h3>Guarda lo que funciona</h3><p>Cuando un prompt te dé un buen resultado, guárdalo como plantilla. Ese es el germen de tus propias skills.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. QUÉ INCLUYE LA GUÍA -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">La Guía Completa</span>
+      <h2>Qué incluye la guía</h2>
+      <p class="lead">Todo el proceso por escrito, paso a paso, para que lo sigas a tu ritmo.</p>
+    </div>
+    <div class="modules">
+      <!-- EDITAR: módulos de ejemplo, cámbialos por el índice real de tu guía -->
+      <div class="card module reveal"><span>01</span><div><h3>Instalación y configuración de Claude</h3><p>Qué plan necesitas, cómo instalar Claude Code y dejarlo listo.</p></div></div>
+      <div class="card module reveal"><span>02</span><div><h3>Qué son las skills y cómo usarlas</h3><p>Instalar, adaptar y crear tus propias skills de edición.</p></div></div>
+      <div class="card module reveal"><span>03</span><div><h3>Flujo con CapCut</h3><p>Cortes, zooms, subtítulos y música dirigidos desde Claude.</p></div></div>
+      <div class="card module reveal"><span>04</span><div><h3>Flujo con Blender</h3><p>Planos 3D, animaciones y títulos sin ser experto en Blender.</p></div></div>
+      <div class="card module reveal"><span>05</span><div><h3>De la idea al vídeo terminado</h3><p>Un proyecto completo de principio a fin, con cada paso explicado.</p></div></div>
+      <div class="card module reveal"><span>06</span><div><h3>Errores comunes y cómo resolverlos</h3><p>Lo que suele fallar y cómo arreglarlo rápido.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PRECIOS -->
+<section id="precios">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Precio de lanzamiento</span>
+      <h2>Elige cómo quieres aprender</h2>
+      <p class="lead">Pago único. Sin suscripciones.</p>
+    </div>
+
+    <div class="pricing">
+      <!-- Guía -->
+      <div class="card price-card reveal">
+        <h3>Guía Completa</h3>
+        <p>Para aprender por tu cuenta.</p>
+        <div class="price">47 € <small>pago único</small></div>
+        <ul class="feat">
+          <li>Proceso paso a paso por escrito</li>
+          <li>Configuración de Claude</li>
+          <li>Skills explicadas</li>
+          <li>Flujo con CapCut y Blender</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" data-link="guia" href="#">Quiero la guía</a>
+        <p class="micro center">Pago seguro con Stripe · Acceso inmediato<br><b>✓</b> Garantía de 14 días</p>
+        <p class="note">Si después quieres el Pack Director, te descuento los 47 € durante 14 días.</p>
+      </div>
+
+      <!-- Pack Director -->
+      <div class="card price-card featured reveal">
+        <span class="badge">Recomendado</span>
+        <h3>Pack Director</h3>
+        <p>Para tener tu primer vídeo terminado con mi ayuda.</p>
+        <div class="anchor">
+          <div><span>Guía Completa</span><span>47 €</span></div>
+          <div><span>3 sesiones 1:1 (3 × 60 €)</span><span>180 €</span></div>
+          <div><span>Pack de skills y prompts</span><span>incluido</span></div>
+          <div class="total"><span>Por separado:</span><s>227 €</s></div>
+        </div>
+        <div class="price"><span id="pack-price">167 €</span> <small>pago único</small></div>
+        <p class="later" id="pack-later">Precio de lanzamiento: después subirá a 197 €</p>
+        <div class="promise">🎬 Tu primer vídeo con IA terminado en 3 sesiones</div>
+        <ul class="feat">
+          <li>3 sesiones 1:1 de 1 hora por videollamada</li>
+          <li>La Guía Completa</li>
+          <li>Mi pack de skills y prompts listos para copiar</li>
+        </ul>
+        <a class="btn btn-primary btn-block" data-link="pack" href="#">Quiero el Pack Director</a>
+        <p class="micro center">Pago seguro con Stripe · Acceso inmediato a la guía<br><b>✓</b> Si la primera sesión no te sirve, te devuelvo el dinero</p>
+        <div class="slots">
+          <span class="slots-text">Quedan <strong class="slots-n">5</strong> de 5 plazas a precio de lanzamiento</span>
+          <div class="bar"><i class="slots-bar" style="width:100%"></i></div>
+        </div>
+      </div>
+
+      <!-- Sesión suelta -->
+      <div class="card price-card reveal">
+        <h3>Sesión suelta 1:1</h3>
+        <p>Para resolver dudas concretas.</p>
+        <div class="price">60 € <small>/ 1 hora</small></div>
+        <ul class="feat">
+          <li>1 hora de videollamada conmigo</li>
+          <li>Resolvemos tu duda concreta</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" data-link="sesion" href="#">Reservar sesión</a>
+        <p class="micro center">Pago seguro con Stripe<!-- EDITAR: ¿quieres añadir aquí también la garantía? --></p>
+        <p class="note">¿Vas a necesitar más de una? Con el Pack Director tienes 3 sesiones + la guía + las skills por 167 €.</p>
+      </div>
+    </div>
+    <p class="micro center" style="margin-top:2rem">Al comprar aceptas las <a href="condiciones.html">condiciones de compra</a> (garantías y desistimiento incluidos).</p>
+  </div>
+</section>
+
+<!-- 7. PARA QUIÉN ES / NO ES -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center reveal"><h2>¿Es para ti?</h2></div>
+    <div class="grid fit" style="margin-top:1.5rem">
+      <div class="card yes reveal">
+        <h3>Es para ti si…</h3>
+        <ul>
+          <li>Ves vídeos hechos con IA y quieres aprender a hacerlos.</li>
+          <li>No sabes editar (no hace falta) o ya conoces CapCut.</li>
+          <li>Prefieres dirigir y decidir antes que pelearte con cada botón.</li>
+          <li>Quieres un método claro en lugar de tutoriales sueltos.</li>
+        </ul>
+      </div>
+      <div class="card no reveal">
+        <h3>No es para ti si…</h3>
+        <ul>
+          <li>Buscas un botón mágico que haga vídeos sin que tú decidas nada.</li>
+          <li>Esperas ganar dinero rápido: aquí aprendes a crear, no a hacerte rico.</li>
+          <li>No quieres pagar un plan de Claude (lo necesitas para el método).</li>
+          <li>No vas a dedicar tiempo a practicar.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. SOBRE MÍ -->
+<section>
+  <div class="wrap about reveal">
+    <div class="photo">
+      <img src="sergio-circulo.jpg" alt="Sergio" width="220" height="220" loading="lazy">
+    </div>
+    <div>
+      <span class="eyebrow">Sobre mí</span>
+      <h2>Hola, soy Sergio</h2>
+      <!-- EDITAR: cuenta tu historia en 3-4 frases, sin cifras que no puedas demostrar -->
+      <p>Creo vídeos con IA. Empecé igual que tú: viendo tutoriales sueltos y probando herramientas que no encajaban entre sí.</p>
+      <p>Hasta que monté un sistema: Claude configurado para trabajar con CapCut y Blender, con skills que hacen el trabajo técnico mientras yo me centro en dirigir. Los vídeos que ves arriba están hechos así.</p>
+      <p>Ahora te enseño ese mismo método, paso a paso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. GARANTÍAS -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center reveal"><h2>Compra sin riesgo</h2></div>
+    <div class="grid g2" style="margin-top:1.5rem">
+      <div class="card guarantee reveal"><div class="shield">🛡️</div><div><h3>Guía: garantía de 14 días</h3><p>Si la guía no es lo que esperabas, tienes 14 días para pedir la devolución.</p></div></div>
+      <div class="card guarantee reveal"><div class="shield">🛡️</div><div><h3>Mentoría: garantía de la primera sesión</h3><p>Si la primera sesión no te sirve, te devuelvo el dinero.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FAQ -->
+<section>
+  <div class="wrap">
+    <div class="center reveal"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq reveal">
+      <details>
+        <summary>¿Necesito saber editar?</summary>
+        <p>No. No necesitas conocimientos de edición para conseguir resultados. Si ya conoces CapCut irás más rápido, pero el método está pensado para que tú decidas y Claude haga la parte técnica.</p>
+      </details>
+      <details>
+        <summary>¿Qué necesito instalar?</summary>
+        <p>Claude (Claude Code), CapCut y Blender. Claude requiere un plan de pago; CapCut y Blender tienen versión gratuita. En la guía te explico cómo instalar y configurar cada uno.</p>
+      </details>
+      <details>
+        <summary>¿Cómo son las sesiones?</summary>
+        <p>Videollamadas 1:1 de 1 hora conmigo. Trabajamos sobre tu ordenador y tu proyecto: configuramos, resolvemos bloqueos y avanzamos hasta tener tu vídeo terminado. Tras el pago te escribo para agendarlas.<!-- EDITAR: plataforma y forma de agendar --></p>
+      </details>
+      <details>
+        <summary>¿Qué diferencia hay entre la guía y el pack?</summary>
+        <p>La guía es el proceso por escrito para hacerlo por tu cuenta. El Pack Director incluye la guía, 3 sesiones 1:1 conmigo y mi pack de skills y prompts listos para copiar, con el objetivo de que termines tu primer vídeo en 3 sesiones.</p>
+      </details>
+      <details>
+        <summary>¿Y si no me sirve?</summary>
+        <p>La guía tiene garantía de 14 días. En la mentoría, si la primera sesión no te sirve, te devuelvo el dinero.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 11. CIERRE -->
+<section class="final">
+  <div class="wrap reveal">
+    <span class="eyebrow">Oferta de lanzamiento</span>
+    <h2>Tu primer vídeo con IA,<br><span class="grad-text">terminado en 3 sesiones</span></h2>
+    <p class="lead" style="margin:0 auto 1.5rem">Pack Director a <strong style="color:var(--text)" class="final-price">167 €</strong> <span class="final-later">(después 197 €)</span>. Solo <strong class="slots-n" style="color:var(--text)">5</strong> plazas a este precio.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" data-link="pack" href="#">Quiero el Pack Director</a>
+      <a class="btn btn-ghost" data-link="guia" href="#">Solo la guía · 47 €</a>
+    </div>
+    <p class="micro">Pago seguro con Stripe · <b>✓</b> Garantía en ambas opciones</p>
+    <p class="micro">¿Dudas? <a data-link="contacto" href="#">Escríbeme</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Sergio · Vídeos con IA<br><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="condiciones.html">Condiciones de compra</a></div>
+</footer>
+
+<!-- 12. BARRA FIJA MÓVIL -->
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="info"><b>Pack Director · <span class="final-price">167 €</span></b><span class="sticky-slots">Quedan <span class="slots-n">5</span> plazas</span></div>
+  <a class="btn btn-primary" data-link="pack" href="#" tabindex="-1">Lo quiero</a>
+</div>
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a class="wa" data-link="contacto" href="#" aria-label="Escríbeme por WhatsApp">
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><g transform="translate(16 16) scale(.62) translate(-18.4 -18.1)"><path fill="#fff" d="M11.6 9.5c-.4 0-1 .1-1.4.6-.5.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 4 1.6 4.8 1.3 5.7 1.2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.1-.2-.4-.3-.9-.6l-3-1.5c-.4-.2-.7-.2-1 .2l-1.4 1.7c-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9l-1.4-3.3c-.3-.8-.7-.7-1-.7z"/></g></svg>
+</a>
+
+<script>
+// ===== EDITA AQUÍ =====
+const STRIPE_GUIA   = "https://buy.stripe.com/eVq6oA7gv8a4f7sbvIenS0b";
+const STRIPE_PACK   = "https://buy.stripe.com/00w9AMcAPaiccZk2ZcenS0a";
+const STRIPE_SESION = "https://buy.stripe.com/8x2bIU9oDgGA7F02ZcenS0c";
+const CONTACTO      = "https://wa.me/34643105522"; // WhatsApp
+const PLAZAS_RESTANTES = 5; // cámbialo a mano cuando se venda una plaza
+const PLAZAS_TOTALES   = 5;
+// ======================
+
+document.documentElement.classList.add('js');
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const links = {guia:STRIPE_GUIA, pack:STRIPE_PACK, sesion:STRIPE_SESION, contacto:CONTACTO};
+document.querySelectorAll('[data-link]').forEach(a => {
+  a.href = links[a.dataset.link];
+  if (a.dataset.link === 'contacto') { a.target = '_blank'; a.rel = 'noopener'; }
+});
+
+// Plazas
+const plazas = Math.max(0, Math.min(PLAZAS_RESTANTES, PLAZAS_TOTALES));
+document.querySelectorAll('.slots-n').forEach(el => el.textContent = plazas);
+document.querySelector('.slots-bar').style.width = (plazas / PLAZAS_TOTALES * 100) + '%';
+if (plazas === 0) {
+  // Lanzamiento cerrado: precio normal, sin escasez
+  document.querySelector('.slots-text').textContent = 'Plazas de lanzamiento agotadas';
+  document.getElementById('pack-price').textContent = '197 €';
+  document.getElementById('pack-later').textContent = 'Precio normal';
+  document.querySelectorAll('.final-price').forEach(el => el.textContent = '197 €');
+  document.querySelector('.final-later').textContent = '';
+  document.querySelector('.final .lead').lastChild.remove(); // quita "Solo X plazas"
+  document.querySelector('.final .lead strong.slots-n').remove();
+  document.querySelector('.sticky-slots').textContent = 'Guía + 3 sesiones + skills';
+}
+
+// Animaciones al hacer scroll
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reveals = document.querySelectorAll('.reveal');
+if (reduce || !('IntersectionObserver' in window)) {
+  reveals.forEach(el => el.classList.add('in'));
+} else {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .12});
+  reveals.forEach(el => io.observe(el));
+}
+
+// Barra fija: aparece al pasar el hero y se oculta en precios y cierre (ya hay botón visible)
+const sticky = document.getElementById('sticky');
+const hidden = new Set(['hero']);
+const so = new IntersectionObserver(entries => {
+  entries.forEach(e => e.isIntersecting ? hidden.add(e.target.dataset.s) : hidden.delete(e.target.dataset.s));
+  sticky.classList.toggle('show', hidden.size === 0);
+});
+[['hero','.hero'],['precios','#precios'],['final','.final']].forEach(([k,s]) => {
+  const el = document.querySelector(s); el.dataset.s = k; so.observe(el);
+});
+</script>
+</body>
+</html>

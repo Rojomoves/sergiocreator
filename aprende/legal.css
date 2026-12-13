@@ -1,0 +1,18 @@
+/* Estilo compartido de las páginas legales */
+:root{--bg:#0a0914;--text:#eeedf7;--muted:#a9a7c4;--line:#2a2747;--accent:#a78bfa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:48px 0}
+main{width:min(100% - 2.5rem,760px);margin:auto}
+a{color:var(--accent)}
+.back{display:inline-block;margin-bottom:2rem;text-decoration:none;font-weight:600}
+h1{font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.2;margin-bottom:.4rem}
+h2{font-size:1.2rem;margin:2.2rem 0 .6rem}
+p,li{color:var(--muted)}
+p+p{margin-top:.8rem}
+ul{margin:.6rem 0 0 1.2rem}
+li{margin:.3rem 0}
+strong{color:var(--text)}
+.updated{font-size:.85rem}
+.edit{background:#fbbf2422;color:#fbbf24;padding:0 .3em;border-radius:4px}
+footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+footer a{margin-right:1rem}
