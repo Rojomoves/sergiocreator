@@ -113,10 +113,11 @@ body,.band{background-image:linear-gradient(#ffffff07 1px,transparent 1px),linea
 
 /* Cinta de herramientas */
 .marquee{border-block:1px solid var(--line);background:#0d0b19;overflow:hidden;padding:.9rem 0}
-.track{display:flex;gap:2.5rem;width:max-content;animation:scroll 28s linear infinite}
-.track span{font-weight:800;font-size:1rem;color:#cfcbe8;white-space:nowrap;letter-spacing:-.01em}
+/* translate3d + will-change: iOS/WebKit anima en GPU; margen en vez de gap para que -50% empalme sin salto */
+.track{display:flex;width:max-content;animation:marquee 28s linear infinite;will-change:transform;transform:translate3d(0,0,0)}
+.track span{margin-right:2.5rem;font-weight:800;font-size:1rem;color:#cfcbe8;white-space:nowrap;letter-spacing:-.01em}
 .track span i{font-style:normal;color:var(--accent);margin-right:.5rem}
-@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* Carrusel horizontal (móvil) / rejilla (escritorio) */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.25rem 1rem;margin:0 -1.25rem;scrollbar-width:none}
@@ -256,7 +257,7 @@ footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--muted);bord
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}
+  .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;row-gap:.5rem}
   .track [aria-hidden]{display:none}
   .btn,.bar i,.sticky{transition:none}
 }
